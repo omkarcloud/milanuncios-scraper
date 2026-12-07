@@ -1,0 +1,12 @@
+services:
+  milanuncios-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Milanuncios answers ads, search, stores and categories from your own connection. Its seller
+      # profiles answer Spanish addresses only: for Seller Details and Seller Reviews from outside
+      # Spain, set MILANUNCIOS_PROXY to a Spanish datacenter proxy:
+      # - MILANUNCIOS_PROXY=http://user:pass@host:port
